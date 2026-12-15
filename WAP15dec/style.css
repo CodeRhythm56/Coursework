@@ -1,0 +1,183 @@
+* {
+  box-sizing: border-box;
+}
+
+/* 2. Typography and colours */
+body {
+  font-family: "Trebuchet MS", Verdana, sans-serif; /* fallback fonts if the first is missing */
+  line-height: 1.6;                                 /* comfortable spacing between lines */
+  margin: 0;                                        /* removes the default gap around the page */
+  background-color: #eaf4f4;                        /* light teal page background */
+  color: #1d2b2f;                                   /* dark text so it is easy to read */
+}
+
+/* one colour shared by all headings */
+h1, h2, h3 {
+  color: #0f4c5c;
+}
+
+/* h1 is larger than h2 */
+h1 {
+  font-size: 2.4rem;
+  margin: 0 0 6px;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+a {
+  color: #0b6e83;
+}
+
+/* 3. Header banner */
+header {
+  background-color: #0f4c5c;  /* coloured banner */
+  color: white;
+  text-align: center;         /* centres the name, tagline and links */
+  padding: 32px 20px;
+}
+
+/* the more specific selector makes the title white even though headings are teal */
+header h1 {
+  color: white;
+}
+
+/* nav is the parent, so display:flex goes here and the links become flex items */
+nav {
+  display: flex;
+  justify-content: center;    /* centres the links in the row */
+  gap: 14px;                  /* space between links */
+  flex-wrap: wrap;            /* links drop to a new line on very small screens */
+  margin-top: 14px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;      /* removes the underline */
+  padding: 8px 18px;          /* clickable space around each link */
+  border-radius: 20px;
+}
+
+/* hover effect for nav links */
+nav a:hover {
+  background-color: #e36414;
+}
+
+/* 4. Box model: main area is centred and limited to a readable width */
+main {
+  max-width: 850px;           /* fixed maximum width */
+  margin: 0 auto;             /* equal left and right margins centre the block */
+  padding: 20px;
+}
+
+/* every section looks like a card */
+main section {
+  background-color: white;
+  border: 1px solid #b8d3d6;
+  border-radius: 10px;        /* rounded corners */
+  padding: 20px;              /* space inside the border */
+  margin-bottom: 24px;        /* space between cards */
+}
+
+/* card hover effect: soft shadow */
+main section:hover {
+  box-shadow: 0 4px 12px rgba(15, 76, 92, 0.25);
+}
+
+/* square photo with a 50% radius becomes a circle */
+.photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;          /* crops the photo instead of squashing it */
+  border: 4px solid #0f4c5c;
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* 5. Flexbox: hobbies and goals side by side */
+.interest-wrap {
+  display: flex;              /* the wrapper is the parent */
+  flex-wrap: wrap;            /* boxes stack on a narrow window */
+  gap: 20px;
+}
+
+.interest-box {
+  flex: 1 1 220px;            /* grow, shrink, start at 220px */
+}
+
+/* 6. Table: joined borders, padded cells, coloured header row */
+table {
+  border-collapse: collapse;  /* joins the double borders */
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #9bbcc0;
+  padding: 10px;
+  text-align: left;
+}
+
+thead th {
+  background-color: #0f4c5c;
+  color: white;
+}
+
+/* 6. Form */
+form p label {
+  display: block;             /* label sits above its field */
+  font-weight: bold;
+}
+
+/* only fields with class "field" get full width, so radios and checkboxes stay small */
+.field {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #7fa6ab;
+  border-radius: 6px;
+}
+
+/* the field that has the cursor changes colour and gets a glow */
+.field:focus {
+  outline: none;
+  border-color: #e36414;
+  background-color: #fff6ef;
+  box-shadow: 0 0 0 3px rgba(227, 100, 20, 0.25);
+}
+
+fieldset {
+  border: 1px solid #7fa6ab;
+  border-radius: 6px;
+  margin: 14px 0;
+  padding: 8px 14px;
+}
+
+/* styled Send button */
+.send-btn {
+  padding: 10px 26px;
+  background-color: #0f4c5c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* button changes colour on hover */
+.send-btn:hover {
+  background-color: #e36414;
+}
+
+/* Footer */
+footer {
+  background-color: #cfe5e7;
+  text-align: center;
+  padding: 16px;
+}
